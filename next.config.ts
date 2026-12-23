@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
 
+// CLOUDFLARE SWITCH (when migrating to Cloudflare Workers + OpenNext):
+// 1. Restore: import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+// 2. Call `initOpenNextCloudflareForDev();` at the bottom of this file.
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
