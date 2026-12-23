@@ -1,5 +1,6 @@
 import { getDb } from "@/lib/db";
 import { hashPassword } from "@/lib/auth/password";
+import { seedDemoProducts } from "@/lib/demoProductsServer";
 
 const SCHEMA_STATEMENTS = [
   `CREATE TABLE IF NOT EXISTS users (
@@ -106,4 +107,9 @@ export async function runInitialDatabaseSetup(databaseUrl: string): Promise<void
     VALUES ('cashier', 'Counter Cashier', 'cashier', ${cashierHash})
     ON CONFLICT (username) DO NOTHING
   `;
+
+  const prodCount = (await sql`SELECT count(*)::int AS cnt FROM products`) as Array<{ cnt: number }>;
+  if ((prodCount[0]?.cnt ?? 0) === 0) {
+    await seedDemoProducts(databaseUrl);
+  }
 }

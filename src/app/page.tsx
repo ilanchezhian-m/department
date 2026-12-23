@@ -1,5 +1,5 @@
-import { Step1TestConsole } from "@/components/Step1TestConsole";
+import { ShopApp } from "@/components/ShopApp";
 
 export default function HomePage() {
-  return <Step1TestConsole />;
+  return <ShopApp />;
 }

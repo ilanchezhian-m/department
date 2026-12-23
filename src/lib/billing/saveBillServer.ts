@@ -192,6 +192,20 @@ export async function saveBillInDb(params: {
     throw new Error("Failed to save bill (shop_settings row id=1 may be missing).");
   }
 
+  const itemRows = (await sql`
+    SELECT product_id, product_name, unit, unit_price_paise, quantity::text AS quantity, line_total_paise
+    FROM bill_items
+    WHERE bill_id = ${row.id}
+    ORDER BY id ASC
+  `) as Array<{
+    product_id: number | null;
+    product_name: string;
+    unit: string;
+    unit_price_paise: number;
+    quantity: string;
+    line_total_paise: number;
+  }>;
+
   return {
     bill: {
       id: row.id,
@@ -201,6 +215,14 @@ export async function saveBillInDb(params: {
       totalPaise: row.total_paise,
       status: row.status,
       createdAt: row.created_at,
+      items: itemRows.map((it) => ({
+        productId: it.product_id,
+        productName: it.product_name,
+        unit: it.unit,
+        unitPricePaise: it.unit_price_paise,
+        quantity: it.quantity,
+        lineTotalPaise: it.line_total_paise,
+      })),
     },
     wasDuplicate: Boolean(row.was_duplicate),
   };
